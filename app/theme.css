@@ -1,0 +1,12 @@
+:root, html[data-theme='dark'] { --bg: 10 10 12; --panel: 21 21 25; --raise: 32 32 38; --line: 46 46 54; --ink: 244 244 247; --muted: 150 150 162; --accent: 217 54 79; --onaccent: 255 255 255; --ok: 110 220 140; --bad: 244 110 110; --warn: 242 190 70; }
+html[data-theme='light'] { --bg: 244 245 248; --panel: 255 255 255; --raise: 236 238 243; --line: 222 224 232; --ink: 22 22 28; --muted: 100 102 115; --accent: 217 54 79; --onaccent: 255 255 255; --ok: 20 135 80; --bad: 200 50 50; --warn: 165 105 0; }
+body { background-image: radial-gradient(900px 500px at 0% 0%, rgb(var(--accent) / .13), transparent 70%); background-attachment: fixed; }
+aside a { border-radius: 12px; transition: transform .2s, background .2s; }
+aside a:hover { transform: translateX(4px); }
+.btn:active { transform: scale(.96); }
+@keyframes rise { from { opacity: 0; transform: translateY(18px) scale(.98); } }
+.rise { animation: rise .55s cubic-bezier(.2,.8,.2,1) both; }
+.box { display: block; position: relative; overflow: hidden; border-radius: 18px; padding: 18px; border: 1px solid rgb(var(--c) / .35); background: linear-gradient(145deg, rgb(var(--c) / .17), rgb(var(--panel)) 70%); transition: transform .25s, box-shadow .25s; }
+.box:hover { transform: translateY(-5px); box-shadow: 0 16px 36px rgb(var(--c) / .28); }
+.box::after { content: ''; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / .09), transparent 65%); transform: translateX(-100%); transition: transform .7s; }
+.box:hover::after { transform: translateX(100%); }

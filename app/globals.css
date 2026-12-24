@@ -1,0 +1,15 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+@import url('./theme.css');
+html { color-scheme: dark; } html[data-theme='light'] { color-scheme: light; }
+body { @apply bg-bg text-ink font-sans antialiased; font-variant-numeric: tabular-nums; }
+.num { font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+/* the lane marking: dashed road centre line used as the one signature divider */
+.lane { height: 3px; background: repeating-linear-gradient(90deg, rgb(var(--accent)) 0 14px, transparent 14px 24px); }
+.input { @apply w-full rounded border border-line bg-bg px-3 py-2 text-sm text-ink outline-none placeholder:text-muted focus:border-accent focus:ring-2 focus:ring-accent/30; }
+.btn { @apply inline-flex items-center justify-center gap-2 rounded px-3.5 py-2 text-sm font-semibold transition-colors disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent; }
+.btn-primary { @apply bg-accent text-onaccent hover:brightness-110; }
+.btn-ghost { @apply border border-line text-ink hover:bg-raise; }
+.btn-danger { @apply border border-bad/50 text-bad hover:bg-bad/10; }
+th { @apply text-left text-xs font-medium text-muted px-3 py-2.5 whitespace-nowrap; }
+td { @apply px-3 py-2.5 text-sm border-t border-line whitespace-nowrap; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

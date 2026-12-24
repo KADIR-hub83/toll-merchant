@@ -1,0 +1,34 @@
+'use client';
+import { useEffect, useState } from 'react';
+import { api } from '@/lib/api';
+import { Alert, Card, PageHead } from '@/components/ui';
+const ADMIN = false;
+export default function Slip() {
+  const [mid, setMid] = useState(''); const [d, setD] = useState<any>(null); const [msg, setMsg] = useState('');
+  const [t, setT] = useState<any>({ category: '', amount: '' }); const [s, setS] = useState<any>({ booth_id: '' });
+  const base = ADMIN ? `/admin/merchants/${mid}` : '/merchant';
+  const load = () => api(`${base}/setup`).then(setD).catch((e: any) => setMsg(e.message));
+  useEffect(() => { if (!ADMIN) load(); }, []);
+  const send = async (path: string, method: string, body?: any) => { try { await api(base + path, { method, body }); setMsg('Saved'); load(); } catch (e: any) { setMsg(e.message); } };
+  const pick = (f?: File) => { if (!f) return; if (f.size > 500000) return setMsg('Image must be under 500 KB'); const r = new FileReader(); r.onload = () => setT((x: any) => ({ ...x, scanner_image: r.result })); r.readAsDataURL(f); };
+  const field = (k: string, label: string) => <input className="input" placeholder={label} value={s[k] || ''} onChange={e => setS({ ...s, [k]: e.target.value })} />;
+  return <><PageHead title="Vehicle types & slip" sub="Types, amounts, scanners and the printed toll slip." /><Alert>{msg}</Alert>
+    {ADMIN && <div className="mb-3 flex gap-2"><input className="input" placeholder="Merchant ID" value={mid} onChange={e => { setMid(e.target.value.trim()); setD(null); }} /><button className="btn" onClick={load}>Open</button></div>}
+    {d && <div className="mx-auto max-w-2xl space-y-4">
+      <Card><div className="space-y-2 p-3">
+        <input className="input" placeholder="Vehicle type (Car, LCV, 2-Axle...)" value={t.category} onChange={e => setT({ ...t, category: e.target.value })} />
+        <input className="input" type="number" placeholder="Amount" value={t.amount} onChange={e => setT({ ...t, amount: e.target.value })} />
+        <input type="file" accept="image/png,image/jpeg,image/webp" onChange={e => pick(e.target.files?.[0])} />
+        <button className="btn" onClick={() => send('/types', 'PUT', { category: t.category, amount: t.amount, scanner_image: t.scanner_image || undefined })}>Save type</button>
+        {d.types.map((x: any) => <div key={x.category} className="flex items-center justify-between gap-2"><span>{x.category} · ₹{x.amount}</span>{x.scanner_image && <img src={x.scanner_image} alt="" width={40} />}
+          <span><button className="btn btn-ghost" onClick={() => setT({ category: x.category, amount: x.amount })}>Edit</button><button className="btn btn-ghost" onClick={() => confirm(`Delete ${x.category}?`) && send(`/types/${encodeURIComponent(x.category)}`, 'DELETE')}>Delete</button></span></div>)}
+      </div></Card>
+      <Card><div className="space-y-2 p-3">
+        <select className="input" value={s.booth_id} onChange={e => setS(d.slips.find((x: any) => x.booth_id === e.target.value) || { booth_id: e.target.value })}><option value="">Select booth</option>{d.booths.map((b: any) => <option key={b._id} value={b._id}>{b.number} · {b.name}</option>)}</select>
+        {field('contractor', 'Name (after M/S)')}{field('plaza', 'Toll plaza name')}{field('section', 'Section')}
+        <button className="btn" disabled={!s.booth_id} onClick={() => send('/slip', 'PUT', s)}>Save slip</button>
+        <pre className="mx-auto w-fit bg-white p-3 text-xs text-black">{`National Highway Authority of india\nM/S ${s.contractor || ''}\n\nToll Plaza Name : ${s.plaza || ''}\nSection         : ${s.section || ''}\nTicket No       : 000001\nVehicle No      : MP09AB1234\nType of Vehicle : ${t.category || 'Car'}\nFee             : Rs.${t.amount || 50}\nTotal Fees      : Rs.${t.amount || 50}\n\nWISH YOU SAFE & HAPPY JOURNEY`}</pre>
+      </div></Card>
+    </div>}
+  </>;
+}
