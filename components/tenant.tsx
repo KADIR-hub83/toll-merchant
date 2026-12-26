@@ -69,8 +69,8 @@ export function EmployeesPanel({ base }: { base: string }) {
       {m.mode !== 'pw' && <><Field label="Full name"><input name="name" required defaultValue={m.e.name} className="input" /></Field>
         <Field label="Mobile number"><input name="mobile" required pattern="[0-9]{10}" defaultValue={m.e.mobile} className="input" placeholder="10 digits" /></Field>
         <Field label="Assigned booth"><select name="boothId" required defaultValue={m.e.booth_id || ''} className="input"><option value="" disabled>Select booth</option>{bo.map((b: any) => <option key={b.id} value={b.id}>{b.number} · {b.name}</option>)}</select></Field></>}
-      {m.mode === 'create' && <><Field label="Email (optional)"><input name="email" type="email" className="input" /></Field><Field label="Username"><input name="username" required minLength={4} className="input" /></Field></>}
-      {m.mode !== 'edit' && <Field label={m.mode === 'pw' ? 'New password' : 'Password'}><input name="password" type="password" required minLength={8} className="input" autoComplete="new-password" /></Field>}
+      {m.mode === 'create' && <><Field label="Email (optional)"><input name="email" type="email" className="input" /></Field><Field label="Username"><input name="username" required minLength={3} className="input" placeholder="At least 3 characters" /></Field></>}
+      {m.mode !== 'edit' && <Field label={m.mode === 'pw' ? 'New password' : 'Password'}><input name="password" type="password" required minLength={3} className="input" placeholder="At least 3 characters" autoComplete="new-password" /></Field>}
       <button className="btn btn-primary w-full">Save</button></form></Modal>}
   </Card>;
 }

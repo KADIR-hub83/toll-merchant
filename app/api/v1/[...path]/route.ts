@@ -1,5 +1,7 @@
 const BACKEND_URL = 'https://tollbackend.vercel.app';
 
+// const BACKEND_URL = 'http://localhost:4000';
+
 async function proxy(request: Request) {
   const incomingUrl = new URL(request.url);
 
